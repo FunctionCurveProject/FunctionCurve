@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FunctionCurve User Help (v2.20.2)</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --text: #1e293b;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --accent: #2563eb;
+      --accent-soft: #eff6ff;
+      --warn-bg: #fffbeb;
+      --warn-border: #f59e0b;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+    }
+    header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 24px 20px;
+    }
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+    .brand-header {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .brand-avatar {
+      width: 56px;
+      height: 56px;
+      border-radius: 12px;
+      flex-shrink: 0;
+      object-fit: contain;
+    }
+    h1 {
+      margin: 0 0 6px;
+      font-size: 1.8rem;
+      color: var(--accent);
+      line-height: 1.2;
+    }
+    .subtitle {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+    nav.toc {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px 20px;
+      margin: 24px 0;
+    }
+    nav.toc h2 {
+      margin: 0 0 10px;
+      font-size: 1.1rem;
+      border: none;
+      padding: 0;
+    }
+    .toc-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+    }
+    .toc-group h3 {
+      margin: 0 0 6px;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+    .toc-group ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .toc-group li {
+      margin: 3px 0;
+      font-size: 0.92rem;
+    }
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+    a:hover {
+      text-decoration: underline;
+    }
+    main section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 22px 24px;
+      margin-bottom: 20px;
+      scroll-margin-top: 16px;
+    }
+    h2 {
+      margin-top: 0;
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--accent-soft);
+      font-size: 1.35rem;
+    }
+    h3 {
+      margin-top: 24px;
+      margin-bottom: 8px;
+      font-size: 1.12rem;
+      color: #0f172a;
+      scroll-margin-top: 16px;
+    }
+    .badge {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      margin-left: 8px;
+      vertical-align: middle;
+    }
+    .note {
+      background: var(--accent-soft);
+      border-left: 4px solid var(--accent);
+      padding: 12px 16px;
+      border-radius: 0 8px 8px 0;
+      margin: 14px 0;
+      font-size: 0.94rem;
+    }
+    .sub-note {
+      color: var(--muted);
+      font-size: 0.86rem;
+      margin: -6px 0 14px 4px;
+      line-height: 1.6;
+    }
+    .warn {
+      background: var(--warn-bg);
+      border-left: 4px solid var(--warn-border);
+      padding: 12px 16px;
+      border-radius: 0 8px 8px 0;
+      margin: 14px 0;
+      font-size: 0.94rem;
+    }
+    figure.help-img {
+      margin: 16px 0;
+      padding: 12px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      text-align: center;
+    }
+    figure.help-img img {
+      max-width: 100%;
+      height: auto;
+      border: 1px solid #cbd5e1;
+      border-radius: 4px;
+      display: block;
+      margin: 0 auto;
+    }
+    figure.help-img figcaption {
+      margin-top: 8px;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+    code {
+      background: #f1f5f9;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-family: Consolas, Monaco, monospace;
+      font-size: 0.9em;
+    }
+    ul, ol {
+      padding-left: 20px;
+    }
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+      padding: 24px 16px 40px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <div class="brand-header">
+        <img src="images/org_avatar.png" alt="FunctionCurve" class="brand-avatar">
+        <div>
+          <h1>FunctionCurve User Help</h1>
+          <p class="subtitle">Waveform, geometric curve &amp; 3D parametric curve add-in for Autodesk Fusion (v2.20.2)</p>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="container">
+    <nav class="toc" aria-label="Contents">
+      <h2>Contents</h2>
+      <div class="toc-grid">
+        <div class="toc-group">
+          <h3>Basics, Settings &amp; Common Features</h3>
+          <ul>
+            <li><a href="#basics">Basic usage &amp; settings</a></li>
+            <li><a href="#extrude">Make solid (extrude / sweep)</a></li>
+            <li><a href="#preview">Preview &amp; performance</a></li>
+            <li><a href="#history">History &amp; re-editing</a></li>
+            <li><a href="#faq">FAQ &amp; notes</a></li>
+            <li><a href="#license">License &amp; disclaimer</a></li>
+          </ul>
+        </div>
+        <div class="toc-group">
+          <h3>Waves (Row 1)</h3>
+          <ul>
+            <li><a href="#sine">Sine</a></li>
+            <li><a href="#square">Square</a> / <a href="#rsquare">Rounded square</a></li>
+            <li><a href="#trapezoid">Trapezoid</a></li>
+            <li><a href="#triangle">Triangle</a> / <a href="#rtriangle">Rounded triangle</a></li>
+            <li><a href="#saw">Sawtooth</a> / <a href="#rsaw">Reverse sawtooth</a></li>
+            <li><a href="#damped">Damped sine</a></li>
+            <li><a href="#fullrect">Full-wave rectified</a> / <a href="#halfrect">Half-wave rectified</a></li>
+            <li><a href="#chirp">Chirp</a></li>
+            <li><a href="#mod">Modulated wave (AM / FM)</a></li>
+            <li><a href="#combo">Composite wave</a></li>
+          </ul>
+        </div>
+        <div class="toc-group">
+          <h3>Curves (Row 2)</h3>
+          <ul>
+            <li><a href="#cycloid">Cycloid</a></li>
+            <li><a href="#involute">Involute (curve / gear)</a></li>
+            <li><a href="#spiral">Spiral (2D / 3D helix)</a></li>
+            <li><a href="#clothoid">Clothoid</a></li>
+            <li><a href="#superellipse">Superellipse</a></li>
+            <li><a href="#classic">Classic curves (7 types)</a></li>
+            <li><a href="#indus">Engineering curves (3 types)</a></li>
+            <li><a href="#curve3d">3D curve (3D parametric)</a></li>
+            <li><a href="#custom">Custom formula</a></li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <main>
+      <section id="basics">
+        <h2>1. Basic usage &amp; settings</h2>
+        <ol>
+          <li><strong>Launch the command:</strong> Start Function Curve from the Fusion toolbar (available both while editing a sketch and in the Design workspace).</li>
+          <li><strong>Choose a waveform or curve:</strong> Select the type you want to create from the icon buttons at the top of the dialog.</li>
+          <li><strong>Adjust dimensions &amp; placement:</strong> Set the drawing plane, position reference, common dimension fields, and type-specific settings.</li>
+          <li><strong>Confirm:</strong> Check the preview and click <strong>Create</strong> to generate the sketch curve.</li>
+        </ol>
+
+        <figure class="help-img">
+          <img src="images/01_wave_buttons_en.png" alt="Icon buttons and Create button on the Curve tab" loading="lazy">
+          <figcaption>Curve tab: select a waveform or curve from the button grid, adjust dimensions, and click Create (shown at default Normal (500) width).</figcaption>
+        </figure>
+
+        <div class="note">
+          <strong>Opening help:</strong>
+          Click <strong>Help / Open</strong> below the waveform description on the Curve tab, or on the Settings tab, to jump straight to the <strong>section for the currently selected waveform or curve</strong>.
+        </div>
+        <figure class="help-img">
+          <img src="images/02_help_button_en.png" alt="Help / Open button below the waveform description" loading="lazy">
+          <figcaption>The Help / Open button below the waveform description on the Curve tab.</figcaption>
+        </figure>
+        <p class="sub-note">
+          * Opening this help page and jumping directly to the selected section have been verified on Windows Fusion with Microsoft Edge, Google Chrome, and Mozilla Firefox. Other browsers or macOS may open at the top of the page instead; if so, select the desired section from the Contents above.
+        </p>
+
+        <div class="note">
+          <strong>Dialog width &amp; multilingual display:</strong>
+          On the Settings tab, choose the dialog width from <strong>Narrow (420)</strong>, <strong>Normal (500)</strong>, <strong>Wide (640)</strong>, or <strong>Custom (pixels)</strong>. For English and other non-Japanese languages, <strong>Normal (500)</strong> or wider is recommended so labels wrap less.
+        </div>
+
+        <div class="note">
+          <strong>Toggling tooltips: <span class="badge">v2.18.0</span></strong>
+          Turn off <strong>Show tooltips</strong> (default: on) under <strong>Controls</strong> on the Settings tab to hide hover popups the next time the dialog opens. The setting is saved across sessions (the tooltip on this option itself remains so you can always find how to turn tooltips back on).
+        </div>
+        <figure class="help-img">
+          <img src="images/03_settings_width_tooltip_en.png" alt="Dialog width options and Show tooltips setting on the Settings tab" loading="lazy">
+          <figcaption>Settings tab: dialog Width options open and the Show tooltips toggle.</figcaption>
+        </figure>
+      </section>
+
+      <section id="waveforms">
+        <h2>2. Waves (Row 1)</h2>
+
+        <h3 id="sine">Sine</h3>
+        <p>Creates a basic sine wave. Use the common Dimensions fields for Length L, Amplitude A, Wavelength λ, and Phase. Setting Phase to <code>90°</code> produces a cosine wave.</p>
+
+        <h3 id="square">Square</h3>
+        <p>Alternates between two levels, top (+A) and bottom (−A). Adjust the high-level proportion with Duty cycle (%). A small duty cycle creates a pulse-like wave.</p>
+
+        <h3 id="rsquare">Rounded square</h3>
+        <p>Rounds the corners of a square wave with arcs of the specified <strong>Corner radius</strong>. Lines and arcs join smoothly; where an edge is too short for the radius, that corner uses the largest radius that fits. Duty cycle (%) can also be adjusted. * This wave cannot be converted to a formula.</p>
+
+        <h3 id="trapezoid">Trapezoid</h3>
+        <p>Flat tops (+A) and bottoms (−A) joined by sloped straight lines, adjusted with Duty cycle (%) and Edge (%).</p>
+
+        <h3 id="triangle">Triangle</h3>
+        <p>Rises and falls at a constant slope with sharp peaks and troughs, drawn as exact straight segments (polyline).</p>
+
+        <h3 id="rtriangle">Rounded triangle</h3>
+        <p>Rounds the peaks and troughs of a triangle wave with arcs of the specified <strong>Corner radius</strong>. Lines and arcs join smoothly; where an edge is too short for the radius, that corner uses the largest radius that fits. * This wave cannot be converted to a formula.</p>
+
+        <h3 id="saw">Sawtooth</h3>
+        <p>Rises at a constant slope and drops vertically at the end of each cycle.</p>
+
+        <h3 id="rsaw">Reverse sawtooth</h3>
+        <p>Rises vertically at the start of each cycle and falls at a constant slope (a mirrored sawtooth).</p>
+
+        <h3 id="damped">Damped sine</h3>
+        <p>A sine wave whose amplitude decays exponentially along X. Set <strong>Decay length τ</strong> (the distance over which the amplitude drops to 1/e, about 37%) to control how quickly it fades.</p>
+
+        <h3 id="fullrect">Full-wave rectified</h3>
+        <p>Folds the negative half of a sine wave up to the positive side (<code>|sin|</code>).</p>
+
+        <h3 id="halfrect">Half-wave rectified</h3>
+        <p>Keeps the positive half of a sine wave and flattens the negative half to 0.</p>
+
+        <h3 id="chirp">Chirp</h3>
+        <p>A sine wave whose wavelength (frequency) changes continuously from start to end.</p>
+        <ul>
+          <li>Under <strong>Chirp settings</strong>, set <strong>Start period</strong>, <strong>End period</strong>, and <strong>Change</strong> (<strong>Linear</strong> / <strong>Exponential</strong>).</li>
+          <li>While Chirp is selected, the common Wavelength λ field is disabled (greyed out).</li>
+        </ul>
+
+        <h3 id="mod">Modulated wave (AM / FM)</h3>
+        <p>Modulates a carrier wave using either amplitude modulation (AM) or frequency modulation (FM).</p>
+        <ul>
+          <li>Under <strong>Modulation settings</strong>, set <strong>Type</strong> (<strong>AM (amplitude)</strong> / <strong>FM (frequency)</strong>), <strong>Modulation period</strong>, and <strong>Depth (%)</strong> (or <strong>Modulation index</strong> for FM).</li>
+          <li>The carrier uses the common Wavelength λ field. It adjusts automatically to a readable ratio when you select Modulated wave and restores when you switch back (manual edits are kept).</li>
+        </ul>
+
+        <h3 id="combo">Composite wave <span class="badge">v2.17.0</span></h3>
+        <p>Combines 2 or 3 basic waveforms into a single composite wave.</p>
+        <ul>
+          <li><strong>Combine by:</strong> Choose <strong>Add</strong> or <strong>Multiply</strong>.</li>
+          <li><strong>Component 1–3:</strong> Set the waveform (<strong>Sine, Square, Triangle, Sawtooth</strong>), amplitude, period, and phase for each component (Component 3 is off and collapsed by default).</li>
+          <li><strong>Multiply behavior:</strong> Calculates <strong>Component 1 amplitude × the shapes (−1 to 1) of all components</strong>; amplitudes of Components 2 and 3 are not used.</li>
+          <li><strong>Common fields:</strong> Length L, start position, and center height come from the common fields; common amplitude, period, and phase are greyed out.</li>
+          <li><strong>Edit as a formula:</strong> Click <strong>Edit this waveform as a formula</strong> to expand the composite wave into Custom formula for 4+ components or fine-tuning.</li>
+        </ul>
+      </section>
+
+      <section id="curves">
+        <h2>3. Curves (Row 2)</h2>
+
+        <h3 id="cycloid">Cycloid</h3>
+        <p>Draws the curve traced by a point moving with a rolling circle. Under <strong>Type</strong>, choose <strong>Cycloid</strong>, <strong>Trochoid</strong>, <strong>Epicycloid</strong>, or <strong>Hypocycloid</strong>.</p>
+
+        <h3 id="involute">Involute (curve / gear) <span class="badge">Extrude supported</span></h3>
+        <p>Draws either a single involute curve or a full closed <strong>Gear outline (all teeth)</strong>.</p>
+        <ul>
+          <li><strong>Gear extras:</strong> In addition to module, number of teeth, and pressure angle, you can set a bore diameter (0 = no bore), draw construction lines for pitch, tip, root, and base circles, and receive thin-wall warnings/errors.</li>
+          <li>Because the gear outline is a closed shape, you can use <strong>Make solid (extrude)</strong> to create a 3D gear body directly.</li>
+        </ul>
+
+        <h3 id="spiral">Spiral (2D / 3D helix) <span class="badge">Sweep supported</span></h3>
+        <p>Choose from three types in the dropdown:</p>
+        <ul>
+          <li><strong>Archimedean (2D):</strong> Evenly spaced flat spiral.</li>
+          <li><strong>Logarithmic (2D):</strong> Flat spiral that widens by a constant ratio per turn.</li>
+          <li><strong>Helix (3D):</strong> Rises perpendicular to the sketch plane as a 3D curve (spring or thread path). Different start and end radii create a conical helix (conical spring).</li>
+        </ul>
+        <ul>
+          <li><strong>Make solid (sweep) <span class="badge">v2.20.0</span>:</strong> Only when <strong>Type</strong> is set to <strong>Helix (3D)</strong>, the <strong>Make solid (sweep)</strong> section appears. Enter a value above 0 in <strong>Wire diameter (0 = sketch only)</strong> and click <strong>Create</strong> to sweep a circular profile along the helix into a new solid body (0 creates the curve only).</li>
+          <li>If the wire is too thick and would collide with the next coil, the maximum usable diameter is shown in red text and <strong>Create</strong> is disabled.</li>
+          <li>When the preview is set to <strong>Lines only (light)</strong>, cross-section circles are shown at both ends (not shown in <strong>As a sketch (classic)</strong>).</li>
+        </ul>
+
+        <h3 id="clothoid">Clothoid</h3>
+        <p>A transition curve whose curvature grows in proportion to its length. Specify <strong>Parameter A</strong>, <strong>Length (one side)</strong>, and <strong>Shape</strong> (<strong>One side</strong> / <strong>S shape</strong>).</p>
+
+        <h3 id="superellipse">Superellipse <span class="badge">Extrude supported</span></h3>
+        <p>Creates a closed shape controlled by width, height, and exponent <code>n</code>—ranging from an ellipse (<code>n = 2</code>) to a rounded rectangle (larger <code>n</code>), diamond (<code>n = 1</code>), or star (<code>n &lt; 1</code>). Supports <strong>Make solid (extrude)</strong>.</p>
+
+        <h3 id="classic">Classic curves (7 types) <span class="badge">v2.18.0</span></h3>
+        <p>Draws seven curves commonly used in mathematics and design from a dropdown.</p>
+        <ul>
+          <li><strong>Included 7 curves:</strong>
+            <ol>
+              <li><strong>Rose:</strong> <code>r = a·cos(n/d·θ)</code></li>
+              <li><strong>Lissajous curve:</strong> <code>x = a·sin(n·t + δ)</code>, <code>y = b·sin(d·t)</code></li>
+              <li><strong>Cardioid:</strong> <code>r = a·(1 + cos θ)</code></li>
+              <li><strong>Limaçon:</strong> <code>r = b + a·cos θ</code></li>
+              <li><strong>Astroid:</strong> <code>x = a·cos³t</code>, <code>y = a·sin³t</code></li>
+              <li><strong>Lemniscate:</strong> <code>x = a·cos t / (1 + sin²t)</code>, <code>y = a·sin t·cos t / (1 + sin²t)</code></li>
+              <li><strong>Nephroid:</strong> <code>x = a·(3cos t − cos 3t)</code>, <code>y = a·(3sin t − sin 3t)</code></li>
+            </ol>
+          </li>
+          <li><strong>Guide &amp; parameters:</strong> Selecting a curve fills in typical values and shows only the fields it uses (<code>a, b, n, d, Phase δ</code>), along with its formula and a short note explaining how each number affects the shape.</li>
+          <li><strong>Clean drawing:</strong> Smooth closed curves are drawn as a single closed spline, while curves with cusps (cardioid, astroid, nephroid, and limaçon with <code>b = a</code>) are split at the cusps so corners stay sharp.</li>
+          <li><strong>Edit as a formula:</strong> Click <strong>Edit this curve as a formula</strong> to expand it into Custom formula (polar or parametric) for further edits.</li>
+        </ul>
+
+        <h3 id="indus">Engineering curves (3 types) <span class="badge">v2.19.0</span><span class="badge">Extrude supported</span></h3>
+        <p>Creates three mechanical-design profiles and displacement curves under <strong>Engineering curve settings</strong>. Selecting a curve fills in typical values and shows only the fields it needs.</p>
+        <ul>
+          <li><strong>Cam displacement (lift diagram):</strong>
+            <ul>
+              <li><strong>Settings:</strong> <strong>Motion law</strong> (<strong>Simple harmonic, Cycloidal, Modified trapezoidal, Modified sine</strong>), <strong>Pattern</strong> (<strong>Rise only</strong> / <strong>Rise → dwell → return</strong>), <strong>Stroke h</strong>, dedicated <strong>Length L (one turn)</strong>, <strong>Rise (%)</strong>, <strong>Dwell (%)</strong> (the rest is return), and <strong>Points (per rise/return)</strong>.</li>
+              <li><strong>Defaults:</strong> Cycloidal, Rise → dwell → return, <code>h = 20 mm</code>, <code>L = 100 mm</code>, Rise 40%, Dwell 20%.</li>
+              <li>The description area notes key characteristics such as acceleration behavior for the selected motion law.</li>
+            </ul>
+          </li>
+          <li><strong>Rack profile:</strong>
+            <ul>
+              <li><strong>Settings:</strong> <strong>Module m</strong> (default <code>2 mm</code>), <strong>Teeth</strong> (default <code>5</code>), <strong>Pressure angle α</strong> (5–35°, default <code>20°</code>), <strong>Base thickness</strong> (default <code>5 mm</code>).</li>
+              <li>Draws a basic rack profile (addendum <code>m</code>, dedendum <code>1.25m</code>, pitch <code>π·m</code>) with straight lines (no root fillet).</li>
+              <li>A <strong>Base thickness</strong> above 0 closes the shape so it supports <strong>Make solid (extrude)</strong>.</li>
+            </ul>
+          </li>
+          <li><strong>Thread profile:</strong>
+            <ul>
+              <li><strong>Settings:</strong> <strong>Thread type</strong> (<strong>Metric (60°)</strong> / <strong>Trapezoidal (30°)</strong>), <strong>External / internal</strong> (<strong>External</strong> / <strong>Internal</strong>), <strong>Pitch P</strong> (default <code>1.5 mm</code>), <strong>Crests</strong> (default <code>5</code>), <strong>Base thickness</strong> (default <code>3 mm</code>).</li>
+              <li>Metric threads use the basic profile (thread depth <code>5H/8</code>, crest flat <code>P/8</code> and root flat <code>P/4</code> for external, reversed for internal); trapezoidal threads use the basic profile (thread depth <code>P/2</code>, no clearance). Internal threads point down.</li>
+              <li>A <strong>Base thickness</strong> above 0 closes the section for <strong>Make solid (extrude)</strong> or revolve operations.</li>
+            </ul>
+          </li>
+        </ul>
+
+        <h3 id="curve3d">3D curve (3D parametric) <span class="badge">v2.16</span></h3>
+        <p>Draws a freeform 3D sketch curve from three expressions <code>x(t), y(t), z(t)</code> in parameter <code>t</code>.</p>
+        <ul>
+          <li><strong>Samples (6 presets):</strong> Includes Helix, Conical spiral, Saddle loop, Torus knot (2,3), 3D Lissajous curve, and Spherical spiral. Selecting one fills in the expressions and range and shows a note explaining which numbers change the shape.</li>
+          <li><strong>Swap axes buttons:</strong> One-click <code>X↔Y</code>, <code>Y↔Z</code>, <code>Z↔X</code>, and <code>X→Y→Z</code> buttons swap axis expressions.</li>
+          <li><strong>3D rotation group:</strong> Rotate around the X, Y, and Z axes by any angle. The <strong>Step rotate</strong> table below the angle fields lets you nudge each axis with <code>−</code> / <code>+</code> buttons by the step set on the Settings tab (default 15°).</li>
+        </ul>
+
+        <h3 id="custom">Custom formula</h3>
+        <p>Create curves from any expression. Under <strong>Form</strong>, choose <code>y = f(x)</code>, <code>Parametric x(t), y(t)</code>, <code>Polar r(θ)</code>, or <code>3D parametric x(t), y(t), z(t)</code>.</p>
+      </section>
+
+      <section id="extrude">
+        <h2>4. Make solid (extrude / sweep)</h2>
+
+        <h3>Make solid (extrude)</h3>
+        <p>When a closed shape is selected (involute gear outline, superellipse, or engineering rack/thread profile with <strong>Base thickness</strong> above 0), the <strong>Make solid (extrude)</strong> group appears.</p>
+        <ul>
+          <li><strong>Thickness (0 = sketch only):</strong> Values above 0 extrude the profile into a new solid body when you click <strong>Create</strong>.</li>
+          <li><strong>Direction:</strong> Choose <strong>One side</strong> (reversible) or <strong>Symmetric</strong>.</li>
+        </ul>
+        <figure class="help-img">
+          <img src="images/04_extrude_group_en.png" alt="Make solid (extrude) group" loading="lazy">
+          <figcaption>The Make solid (extrude) section for an involute gear (values shown are examples; default is 0 mm).</figcaption>
+        </figure>
+
+        <h3>Make solid (sweep) <span class="badge">v2.20.0</span></h3>
+        <p>Only when <strong>Helix (3D)</strong> is selected under Spiral, the <strong>Make solid (sweep)</strong> group appears.</p>
+        <ul>
+          <li><strong>Wire diameter (0 = sketch only):</strong> Values above 0 sweep a circular profile along the helix into a new solid body when you click <strong>Create</strong> (0 creates the curve only).</li>
+          <li>Different start and end radii create a conical spring.</li>
+          <li>If the wire is too thick and would collide with the next coil, the maximum usable diameter is shown in red text and <strong>Create</strong> is disabled.</li>
+          <li>When the preview is set to <strong>Lines only (light)</strong>, cross-section circles are shown at both ends (not shown in <strong>As a sketch (classic)</strong>).</li>
+          <li><strong>Creation time for springs with many turns:</strong> As a rough guide, 40 turns take about 30 seconds and 100 turns take over 2 minutes (varies by PC). For <strong>3D curves with more than 2,000 points</strong>, a confirmation dialog appears before creation, and you can abort at any time with <strong>Cancel</strong>.</li>
+        </ul>
+        <figure class="help-img">
+          <img src="images/05_sweep_group_en.png" alt="Spiral dimensions and Make solid (sweep) group" loading="lazy">
+          <figcaption>The Make solid (sweep) section when Helix (3D) is selected (values shown are examples; default is 0 mm).</figcaption>
+        </figure>
+
+        <div class="warn">
+          <strong>Note:</strong> Extrusion and sweep are disabled if you launch the command while editing an existing sketch. Re-editing a solid shape rebuilds its extrusion or sweep feature, so a confirmation dialog appears if later timeline operations (such as holes or fillets) exist.
+        </div>
+      </section>
+
+      <section id="preview">
+        <h2>5. Preview &amp; performance</h2>
+        <p>To keep interaction responsive, when <strong>Preview method</strong> is set to <strong>As a sketch (classic)</strong>, complex shapes automatically switch to the lightweight <strong>Lines only (light)</strong> preview.</p>
+        <ul>
+          <li>Curves exceeding <strong>60 segments</strong> or <strong>1,500 points</strong> automatically switch to the lines-only preview.</li>
+          <li><strong>Gear outline (all teeth)</strong> and <strong>closed custom formulas with more than 150 points (including 3D curves)</strong> default to the lines-only preview.</li>
+        </ul>
+        <figure class="help-img">
+          <img src="images/06_preview_mode_en.png" alt="Preview section and Preview method dropdown" loading="lazy">
+          <figcaption>Switch display methods under Preview method at the bottom of the Preview section.</figcaption>
+        </figure>
+      </section>
+
+      <section id="history">
+        <h2>6. History &amp; re-editing</h2>
+        <p>Curves created with Function Curve can be re-edited later by launching the command, opening the <strong>History &amp; edit</strong> tab, and selecting <strong>Curve to edit</strong>. When you open the tab, <strong>Curve to edit</strong> is immediately ready for selection.</p>
+        <figure class="help-img">
+          <img src="images/07_history_tab_en.png" alt="History & edit tab and Curve to edit selection" loading="lazy">
+          <figcaption>Select Curve to edit at the bottom of the History &amp; edit tab.</figcaption>
+        </figure>
+        <ul>
+          <li><strong>Re-editing extruded shapes:</strong> Selecting the extruded body does not open it for editing. Because Fusion hides the original sketch after extruding, show the sketch in the browser first and select the original curve.</li>
+          <li><strong>Re-editing springs (swept bodies):</strong> You can select the solid body itself to re-edit it.</li>
+        </ul>
+        <div class="warn">
+          <strong>Avoid accidental deselection:</strong> Because of how Fusion selection inputs work, clicking an already-selected sketch curve again deselects it and switches back to creating a new curve.
+        </div>
+      </section>
+
+      <section id="faq">
+        <h2>7. FAQ &amp; notes</h2>
+        <ul>
+          <li><strong>My 3D curve or Helix looks like a flat circle:</strong> Viewing the sketch plane head-on flattens the depth direction. Orbit the view using the ViewCube or mouse to inspect it in 3D.</li>
+          <li><strong>Warning/error when increasing gear bore diameter:</strong> The bore is too close to the tooth roots (thin wall). Reduce the bore diameter or increase the module / number of teeth.</li>
+          <li><strong>Collapsing/expanding groups does not respond during preview updates:</strong> The dialog can pause briefly while recalculating. Wait for the preview update to finish and click again.</li>
+        </ul>
+      </section>
+
+      <section id="license">
+        <h2>8. License &amp; disclaimer</h2>
+        <ul>
+          <li>This add-in is provided under the <strong>MIT License</strong>. You may use, modify, and redistribute it (including commercially) as long as the copyright notice and license text are preserved. The full text is in <code>LICENSE.txt</code> in the add-in folder.</li>
+          <li>Notices on warranty, disclaimer, and trademarks are in <code>NOTICE.txt</code> in the add-in folder. You can also open it from <strong>Open notice</strong> on the <strong>Settings</strong> tab.</li>
+          <li>For support and inquiry policy, see <a href="https://github.com/FunctionCurveProject/FunctionCurve/blob/main/SUPPORT.md">SUPPORT.md</a>.</li>
+          <li>Copyright © 2026 Pralin</li>
+          <li><strong>No warranty:</strong> The author's testing may not be complete and defects may remain. Use, modification, and redistribution of this add-in are at your own risk. The author is not liable for any damage arising from its use, including loss or corruption of design data.</li>
+          <li>Back up important design data or test on a sample file before using this add-in in production work.</li>
+          <li>If you distribute a modified version, please give it a different name so it can be distinguished from the original.</li>
+          <li>Autodesk and Fusion are trademarks or registered trademarks of Autodesk, Inc. This add-in is not affiliated with, sponsored by, or endorsed by Autodesk.</li>
+        </ul>
+      </section>
+    </main>
+
+    <footer>
+      FunctionCurve User Help (en) — v2.20.2
+    </footer>
+  </div>
+</body>
+</html>

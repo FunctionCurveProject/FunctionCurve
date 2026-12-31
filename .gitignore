@@ -1,0 +1,17 @@
+# 利用者ごとの設定・記録 (配布しない)
+settings.json
+log.txt
+# ヘルプを開くときにその場で作る中継のページ
+help/_open.html
+
+# 開発用の私物
+.vscode/
+
+# Python
+__pycache__/
+*.pyc
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini

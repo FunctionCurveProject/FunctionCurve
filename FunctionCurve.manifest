@@ -1,0 +1,14 @@
+{
+    "autodeskProduct": "Fusion",
+    "type": "addin",
+    "id": "0720ae86-8a3c-4c20-a926-fbe954d1177d",
+    "author": "Pralin",
+    "description": {
+        "": "波形プリセット (サイン・矩形・三角・のこぎり等) や数式からスケッチ曲線を自動作成します"
+    },
+    "version": "2.20.2",
+    "runOnStartup": true,
+    "supportedOS": "windows|mac",
+    "editEnabled": true,
+    "iconFilename": "resources/32x32.png"
+}

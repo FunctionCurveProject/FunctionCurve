@@ -1,0 +1,27 @@
+関数カーブ（FunctionCurve）の注意事項 / Notice
+
+（この注意事項は、LICENSE.txt の MIT License で許諾される内容を制限したり、
+条件を追加したりするものではありません。English follows below.）
+
+- 開発: 設計・仕様の決定・動作確認は Pralin が行いました。コーディング、ヘルプの作成、
+  文章の整理には、作者の指示のもとで AI の助けを借りています。
+- 作者による動作確認は必ずしも完全ではなく、不具合が残っている可能性があります。
+- 本ソフトウェアの利用・改変・再配布は、利用者ご自身の責任で行ってください。
+  利用によって生じたいかなる損害（設計データの消失や破損を含む）についても、
+  作者は責任を負いません。
+- Autodesk および Fusion は Autodesk, Inc. の商標または登録商標です。本ソフトウェアは
+  Autodesk 社とは無関係であり、同社が提供・支援・推奨するものではありません。
+
+-------------------------------------------------------------------------------
+Notice
+(This notice does not limit or add conditions to the permissions granted by the
+MIT License in LICENSE.txt.)
+
+- Development: designed, specified and tested by Pralin. Coding, help writing and
+  text editing were done with AI assistance under the direction of the author.
+- The author's testing may not be complete, and defects may remain.
+- Use, modification and redistribution of this software are at your own risk.
+  The author is not liable for any damage arising from its use, including loss
+  or corruption of design data.
+- Autodesk and Fusion are trademarks or registered trademarks of Autodesk, Inc.
+  This software is not affiliated with, sponsored by or endorsed by Autodesk.

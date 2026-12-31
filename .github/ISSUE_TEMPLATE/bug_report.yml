@@ -1,0 +1,53 @@
+name: 不具合の報告 / Bug report
+description: 動作がおかしいときはこちら / Report something that does not work
+body:
+  - type: markdown
+    attributes:
+      value: |
+        書いた内容と添付したファイルは、誰でも見られます。個人情報や、公開できない設計データは載せないでください。対応の方針は [SUPPORT.md](https://github.com/FunctionCurveProject/FunctionCurve/blob/main/SUPPORT.md) をご覧ください。
+
+        Everything posted here and any attached files are publicly visible. Do not include personal information or confidential design data. See [SUPPORT.md](https://github.com/FunctionCurveProject/FunctionCurve/blob/main/SUPPORT.md#support-and-inquiry-policy) for the support policy.
+  - type: input
+    id: addin_version
+    attributes:
+      label: アドインのバージョン / Add-in version
+      description: 「設定」タブの「このプラグインについて」に出ています / Shown under "About this add-in" on the Settings tab
+    validations:
+      required: true
+  - type: input
+    id: fusion_version
+    attributes:
+      label: Fusion のバージョン / Fusion version
+  - type: input
+    id: os
+    attributes:
+      label: お使いの OS とバージョン / Your OS and version
+      placeholder: Windows 11, macOS 26
+  - type: input
+    id: language
+    attributes:
+      label: アドインの表示言語 / Add-in display language
+  - type: textarea
+    id: steps
+    attributes:
+      label: どのような操作を行ったか / What you did
+      description: 選んだ波形や曲線、入力した値、押したボタンを、順番に / Selected waveform or curve, entered values, and buttons clicked, in order
+    validations:
+      required: true
+  - type: input
+    id: reproducible
+    attributes:
+      label: 同じ操作で、もう一度起きるか / Whether the same steps reproduce the issue
+  - type: textarea
+    id: result
+    attributes:
+      label: 起きたこと / What happened
+      description: 表示されたメッセージや、画面のスクリーンショット / Any error messages or screenshots
+    validations:
+      required: true
+  - type: textarea
+    id: log
+    attributes:
+      label: log.txt の該当部分 / Relevant part of log.txt
+      description: パソコンのユーザー名を含むフォルダの場所が記録されていることがあります。貼る前に確かめ、見せたくない部分は消してください / May contain folder paths that include your PC username. Please review it and remove anything you do not want to share
+      render: text
